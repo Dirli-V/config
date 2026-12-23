@@ -35,7 +35,8 @@ def nd-enter [flake_ref: string] {
   }
   # nix-direnv keeps its gcroot next to the .envrc, so the dev shell also
   # survives `nix store gc` -- unlike a plain `nix develop`.
-  direnv exec $cache nu
+  # The shellHook runs with the cache dir as cwd, so tell it where the project is.
+  with-env { ND_PROJECT_DIR: (pwd) } { direnv exec $cache nu }
 }
 
 def use_cwd_flake_if_exists [] {
